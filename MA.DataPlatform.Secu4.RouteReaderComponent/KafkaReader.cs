@@ -64,7 +64,16 @@ public class KafkaReader : KafkaConsumer, IKafkaReader
 
                 Interlocked.Add(ref this.messageCounter, 1);
                 this.OnMessagedReceived(
-                    new RoutingDataPacket(consumeResult.Message.Value, this.Route.Name, consumeResult.Message.Timestamp.UtcDateTime, consumeResult.Message.Key));
+                    new RoutingDataPacket(
+                        consumeResult.Message.Value,
+                        this.Route.Name,
+                        consumeResult.Message.Timestamp.UtcDateTime,
+                        consumeResult.Message.Key,
+                        new KafkaMessageMetadata(
+                            consumeResult.Topic,
+                            consumeResult.Partition.Value,
+                            consumeResult.Offset.Value,
+                            consumeResult.Message.Value?.Length ?? 0)));
 
                 if (consumeResult.Offset < offsetDictionary[consumeResult.Partition.Value] - 1)
                 {
