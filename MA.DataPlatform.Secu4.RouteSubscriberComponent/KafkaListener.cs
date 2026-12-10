@@ -50,7 +50,16 @@ public class KafkaListener : KafkaConsumer, IKafkaListener
             {
                 var consumeResult = this.Consumer.Consume(token);
                 this.OnMessagedReceived(
-                    new RoutingDataPacket(consumeResult.Message.Value, this.Route.Name, consumeResult.Message.Timestamp.UtcDateTime, consumeResult.Message.Key));
+                    new RoutingDataPacket(
+                        consumeResult.Message.Value,
+                        this.Route.Name,
+                        consumeResult.Message.Timestamp.UtcDateTime,
+                        consumeResult.Message.Key,
+                        new KafkaMessageMetadata(
+                            consumeResult.Topic,
+                            consumeResult.Partition.Value,
+                            consumeResult.Offset.Value,
+                            consumeResult.Message.Value?.Length ?? 0)));
             }
 
             this.Consumer.Unassign();

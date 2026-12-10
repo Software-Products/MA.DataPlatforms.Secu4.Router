@@ -15,6 +15,8 @@
 // limitations under the License.
 // </copyright>
 
+using MA.DataPlatforms.Secu4.Routing.Contracts.Abstractions;
+
 namespace MA.DataPlatforms.Secu4.Routing.Contracts;
 
 public class RoutingDataPacket
@@ -23,17 +25,24 @@ public class RoutingDataPacket
     public readonly string? Key;
     public readonly string Route;
     public readonly DateTime SubmitTime;
+    public readonly IMessageMetadata? MessageMetadata;
 
     public RoutingDataPacket(byte[] message, string route, DateTime submitTime)
-        : this(message, route, submitTime, null)
+        : this(message, route, submitTime, null, null)
     {
     }
 
     public RoutingDataPacket(byte[] message, string route, DateTime submitTime, string? key)
+        : this(message, route, submitTime, key, null)
+    {
+    }
+
+    public RoutingDataPacket(byte[] message, string route, DateTime submitTime, string? key, IMessageMetadata? messageMetadata)
     {
         this.Route = route;
         this.SubmitTime = submitTime;
         this.Message = message;
         this.Key = key;
+        this.MessageMetadata = messageMetadata;
     }
 }
